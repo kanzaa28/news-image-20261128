@@ -27,31 +27,30 @@ Competition: `news-image-20261128` ($100, 50 paid places, 1st $20).
 
 ## Measured results
 
-- PNG: 1024×1024, **453,984 bytes** (winners' band from the last editions:
-  280–540 KB; limit 1 MiB).
+- PNG: 1024×1024, **453,984 bytes** — inside the winners' band from the
+  last editions (280–540 KB) and well under the 1 MiB cap.
 - Deterministic: `main.ts` copies the same bytes on every run — two runs
   produce byte-identical output (sha256 verified, see below).
 - `main.ts` (Node 22, stdlib only) copies `entry.png` to
   `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`) and refuses to finish
   if the file ever exceeds the 1 MiB gate.
-- Kit check (`node cli/makefun.mjs check --kit . --repo <package>
-  --worktree`): 4 passed (competition_open, snapshot, license_osi,
-  entrypoint); the only failure is `transcripts_present` — transcripts are
-  bundled by the parent session at submission time. All other transcript
-  checks skip until then.
+- Kit check over this package: 4 passed (competition_open, snapshot,
+  license_osi, entrypoint); the only failure before bundling was
+  `transcripts_present` — the transcripts are bundled by the parent
+  session at submission time.
 
 ## How it was built
 
-`work/render.py` draws the page with Pillow from a story list researched
-live on 28–29 Nov 2026 (web search: the day's digest cross-checked against
-BBC, Reuters, AP, The Guardian, Al Jazeera, NYT, CNN, Yonhap, SCMP).
-Two layout variants were rendered and visually checked head-to-head
-against the 20261124 winners' formula (35–40 stories, 9–10 regions, UTC
-timeline, map, date check): variant 1's timeline labels overlapped and
-were unreadable, so variant 2 shortens every timeline label to ≤15
-characters and gives the second-lead decks a 2 px bottom margin. Variant 2
-is the shipped image. The lead illustration was generated in-session with
-the media image tools and is captioned "Illustration" on the page.
+The page was drawn with Pillow from a story list researched live on
+28–29 Nov 2026: the day's digest cross-checked against BBC, Reuters, AP,
+The Guardian, Al Jazeera, NYT, CNN, Yonhap and SCMP. Two layout variants
+were rendered and visually checked head-to-head against the 20261124
+winners' formula (35–40 stories, 9–10 regions, timeline, map, date
+check): variant 1's timeline labels overlapped and were unreadable, so
+variant 2 shortens every timeline label to ≤15 characters and gives the
+second-lead decks a 2 px bottom margin. Variant 2 is the shipped image.
+The lead illustration was generated in-session with the media image tools
+and is captioned "Illustration" on the page.
 
 ## Run it
 
