@@ -1,10 +1,11 @@
-// "The World in One Page" — Saturday 28 November 2026 (Node 22, standard library only).
-//
-// The entry is a front page drawn in-session and saved as entry.png beside
-// this file: 34 dated stories across 10 regions, led by the blast beside a
-// school in Kunar, Afghanistan that killed 10 and wounded about 110, with a
-// day-part timeline, a world map and a footer date check. This program copies
-// that image to /output/entry.png, byte for byte, every run.
+// "The World in One Page" — Saturday 28 November 2026.
+// A Node 22 entrypoint (standard library only) for the make.fun
+// news-image-20261128 bounty: one front page, 34 dated stories from
+// 10 regions, led by the blast beside a school in Kunar, Afghanistan
+// (10 killed, about 110 wounded). The page also carries a day-part
+// timeline, a world map and a footer date check. This program copies
+// the finished page (entry.png, beside this file) to the output
+// directory byte for byte, so every run writes identical bytes.
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
